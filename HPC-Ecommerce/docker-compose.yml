@@ -1,0 +1,113 @@
+# High-Performance E-Commerce Backend Engine
+#
+# Services and the requirements they serve:
+#   db       -> PostgreSQL: ACID transactions (#8) + row-level locking (#1, #7)
+#   redis    -> distributed cache (#6) + Celery broker (#3, #4)
+#   migrate  -> one-shot: applies migrations + seeds demo data
+#   web1/web2-> two identical app servers (gunicorn) -> Load Distribution (#5)
+#   nginx    -> reverse proxy / load balancer in front of web1 + web2 (#5)
+#   worker   -> Celery worker: asynchronous queues (#3) + batch job (#4)
+#   beat     -> Celery beat: schedules the daily batch job (#4)
+
+services:
+  db:
+    image: postgres:16
+    # Extra connection headroom for the concurrency tests.
+    command: ["postgres", "-c", "max_connections=200"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    build: .
+    env_file: .env
+    environment:
+      SERVICE_ROLE: migrate
+    command: ["echo", "migrate + seed complete"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web1:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_NAME: web1
+    # Requirement #2 (Resource Management): bounded parallel request handlers.
+    # 2 worker processes x 4 threads = at most 8 concurrent requests per server.
+    # Threads (not just processes) are what let several requests share one
+    # process, so the in-process checkout semaphore can actually bind and shed
+    # load with HTTP 503 under overload.
+    command: ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web2:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_NAME: web2
+    command: ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--threads", "4"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.25
+    volumes:
+      # Main config sets worker_processes 1 => a single, global round-robin
+      # counter, so requests alternate cleanly between web1 and web2.
+      - ./nginx-main.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - web1
+      - web2
+
+  worker:
+    build: .
+    env_file: .env
+    # Requirement #2: --concurrency bounds the parallel background tasks.
+    command: ["celery", "-A", "config", "worker", "--loglevel=info", "--concurrency=4"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  beat:
+    build: .
+    env_file: .env
+    command: ["celery", "-A", "config", "beat", "--loglevel=info", "--scheduler", "django_celery_beat.schedulers:DatabaseScheduler"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

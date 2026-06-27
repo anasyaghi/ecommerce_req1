@@ -1,0 +1,366 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>دليل الدراسة والتحضير للمقابلة — محرك المعالجة عالي الأداء</title>
+<style>
+  @page { size: A4; margin: 1.9cm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl;
+         color:#1a1a1a; line-height:1.85; font-size:12pt; margin:0; }
+  h1,h2,h3,h4 { color:#0b3d63; line-height:1.45; }
+  h1 { font-size:19pt; border-bottom:3px solid #0b3d63; padding-bottom:6px; margin-top:0;}
+  h2 { font-size:15pt; margin-top:1.4em; border-right:6px solid #0b3d63; padding-right:10px; }
+  h3 { font-size:13pt; color:#13598f; margin-top:1.1em; }
+  h4 { font-size:12pt; color:#13598f; margin:.6em 0 .2em; }
+  p { margin:.5em 0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:10.7pt; }
+  th,td { border:1px solid #b9c4cf; padding:7px 9px; text-align:right; vertical-align:top; }
+  th { background:#0b3d63; color:#fff; }
+  tr:nth-child(even) td { background:#f1f5f9; }
+  code { font-family:Consolas,'Courier New',monospace; direction:ltr; unicode-bidi:embed;
+         background:#eef2f6; padding:1px 4px; border-radius:3px; font-size:10pt; }
+  pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:6px;
+        direction:ltr; text-align:left; overflow:auto; font-size:9.3pt; line-height:1.5; }
+  pre code { background:transparent; color:inherit; padding:0; }
+  ul,ol { padding-right:22px; margin:.4em 0; }
+  li { margin:.25em 0; }
+  .cover { text-align:center; padding-top:24%; height:100vh; page-break-after:always; }
+  .cover h1 { border:none; font-size:25pt; color:#0b3d63; }
+  .cover .sub { font-size:14pt; color:#333; margin-top:24px; }
+  .cover .meta { margin-top:40px; font-size:12.5pt; color:#444; }
+  .ok { color:#15803d; font-weight:bold; }
+  .bad { color:#b91c1c; font-weight:bold; }
+  .q { background:#0b3d63; color:#fff; padding:7px 12px; border-radius:6px 6px 0 0; margin-top:14px; font-weight:bold; }
+  .a { background:#f1f5f9; border:1px solid #cbd5e1; border-top:none; padding:9px 13px; border-radius:0 0 6px 6px; }
+  .box { background:#f8fafc; border:1px solid #d4dde6; border-radius:6px; padding:8px 14px; margin:10px 0; }
+  .note { background:#fff7ed; border-right:4px solid #ea8a3c; border-radius:6px; padding:8px 14px; margin:10px 0; }
+  .key { background:#ecfdf5; border-right:4px solid #15803d; border-radius:6px; padding:8px 14px; margin:10px 0; }
+  .pagebreak { page-break-before:always; }
+  h2,h3 { page-break-after:avoid; }
+  table, pre, .box, .note, .key, .qa { page-break-inside:avoid; }
+  .diagram { font-family:Consolas,monospace; direction:ltr; text-align:left; font-size:9pt;
+             background:#f4f7fa; border:1px solid #d4dde6; border-radius:6px; padding:10px; line-height:1.3; white-space:pre; }
+  .small{font-size:10pt;color:#555}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>دليل الدراسة والتحضير للمقابلة</h1>
+  <div class="sub">محرك المعالجة عالي الأداء لنظام التجارة الإلكترونية<br>
+  <span class="small">High-Performance E-Commerce Backend Engine</span></div>
+  <div class="meta">مادة البرمجة المتوازية — الفصل الدراسي 2026<br>
+  مرجع داخلي لفهم المشروع والإجابة على أسئلة المقابلة</div>
+</div>
+
+<!-- INTRO -->
+<h1>0. كيف تستخدم هذا الدليل</h1>
+<p>
+هذا الدليل ليس للتسليم، بل لك أنت لتفهم المشروع وتجاوب بثقة في المقابلة. اقرأه
+بالترتيب: أولًا <b>الأساسيات النظرية</b> (لتفهم «لماذا»)، ثم <b>جولة الملفات</b>
+(لتعرف «أين»)، ثم <b>تدفق الشراء</b> (قلب المشروع)، ثم <b>القرارات الهندسية</b>
+(المدرّس سيسألك «لماذا اخترت هذا؟»)، وأخيرًا <b>أسئلة المقابلة وإجاباتها</b>.
+</p>
+<div class="key"><b>القاعدة الذهبية في المقابلة:</b> المطلوب منك إظهار «الحسّ
+الهندسي النقدي»: لكل أداة اخترتها، اعرف <b>ما المشكلة التي تحلّها</b>،
+<b>وما البديل</b>، <b>ولماذا اخترتها</b>. هذا الدليل يجهّزك لذلك.</div>
+
+<!-- ============ 1. CONCEPTS ============ -->
+<div class="pagebreak"></div>
+<h1>1. الأساسيات النظرية</h1>
+
+<h2>1.1 التزامن و Race Condition</h2>
+<p><b>ما هو؟</b> «حالة السباق» تحدث عندما تقرأ عدة عمليات (threads/requests) نفس
+القيمة وتعدّلها وتكتبها في وقت متداخل، فتضيع بعض التعديلات (lost updates).</p>
+<p><b>مثال المخزون:</b> المخزون = 1. مستخدمان يقرآن «1» في نفس اللحظة، كلاهما
+يقرّر البيع ويكتب «0». النتيجة: بيعت قطعتان والمخزون قطعة واحدة → <b>بيع زائد</b>.</p>
+<p><b>كيف عالجناه؟</b> جعلنا «اقرأ-عدّل-اكتب» عمليةً ذرّيةً عبر قفل على صف
+المنتج داخل معاملة. أثبتنا الفرق عمليًا في الأمر <code>race_test</code>: المسار
+غير الآمن فقد ~80 تحديثًا، والمسار الآمن لم يبع زائدًا أبدًا.</p>
+
+<h2>1.2 الأقفال: المتشائم مقابل المتفائل</h2>
+<table>
+  <tr><th>الوجه</th><th>المتشائم (Pessimistic)</th><th>المتفائل (Optimistic)</th></tr>
+  <tr><td>الفكرة</td><td>اقفل الصف قبل التعديل</td><td>لا تقفل؛ تحقّق عند الكتابة أن لا أحد سبقك</td></tr>
+  <tr><td>الآلية</td><td><code>SELECT ... FOR UPDATE</code></td><td><code>UPDATE ... WHERE version = ?</code></td></tr>
+  <tr><td>عند التضارب</td><td>الآخرون ينتظرون القفل</td><td>تفشل الكتابة فتعيد المحاولة (retry)</td></tr>
+  <tr><td>الأفضل عند</td><td>تنافس عالٍ ومعاملات قصيرة</td><td>تنافس منخفض (يتجنّب كلفة الأقفال)</td></tr>
+</table>
+<p><b>في المشروع:</b> الافتراضي متشائم (الأنسب للمخزون عالي التنافس)، والمتفائل
+متاح بتغيير <code>LOCK_STRATEGY</code>. كلاهما يمنع البيع الزائد، وأثبتنا ذلك.</p>
+<div class="note"><b>انتبه:</b> القفل المتفائل لا «يقفل»؛ يعتمد على حقل
+<code>version</code> يزيد مع كل تعديل. إن تغيّرت النسخة بين قراءتك وكتابتك، تفشل
+الكتابة (0 صفوف) فنُعيد القراءة والمحاولة.</div>
+
+<h2>1.3 المعاملات و ACID</h2>
+<p>المعاملة (Transaction) وحدة عمل «كل شيء أو لا شيء». ACID = الذرّية
+(Atomicity)، الاتساق (Consistency)، العزل (Isolation)، الديمومة (Durability).</p>
+<p><b>في المشروع:</b> الشراء عملية مركّبة (خصم مخزون + إنشاء طلب + دفع). لفّيناها
+بـ <code>transaction.atomic()</code> فإمّا أن تنجح كلها أو تُلغى كلها. لو فشل
+الدفع، يُلغى خصم المخزون تلقائيًا (rollback).</p>
+
+<h2>1.4 المعالجة غير المتزامنة والطوابير (Async Queues)</h2>
+<p><b>المشكلة:</b> بعض المهام بطيئة (إصدار فاتورة، إرسال إشعار) ولا داعي أن
+ينتظرها المستخدم. <b>الحل:</b> نضعها في «طابور» ويعالجها «عامل» (worker) في
+الخلفية، فيعود الرد للمستخدم فورًا.</p>
+<p><b>في المشروع:</b> Celery كعامل، Redis كوسيط رسائل (broker). بعد نجاح الشراء
+نستدعي <code>task.delay()</code> فتُنفَّذ المهمة لاحقًا على العامل. استخدمنا
+<code>transaction.on_commit</code> حتى لا تُرسَل المهمة إلا بعد نجاح المعاملة.</p>
+
+<h2>1.5 المعالجة على دفعات و Chunking</h2>
+<p><b>المشكلة:</b> تحميل ملايين السجلات دفعة واحدة يستهلك الذاكرة وقد يُسقط
+العملية. <b>الحل:</b> معالجتها على «دفعات» صغيرة ثابتة الحجم.</p>
+<p><b>في المشروع:</b> وظيفة <code>process_daily_sales</code> تمرّ على عناصر طلبات
+اليوم على دفعات من 100 عبر ترقيم مفتاحي (<code>id &gt; last_id</code>)، فتبقى
+الذاكرة ثابتة. مجدوَلة يوميًا عبر Celery beat.</p>
+
+<h2>1.6 التخزين المؤقت (Caching)</h2>
+<p><b>المشكلة:</b> القراءات كثيرة جدًا وكل قراءة تضرب قاعدة البيانات (اختناق).
+<b>الحل:</b> طبقة كاش سريعة (Redis) أمام قاعدة البيانات.</p>
+<p><b>نمط cache-aside:</b> اقرأ من الكاش؛ إن لم تجد (miss) اقرأ من القاعدة وخزّن
+في الكاش؛ المرة القادمة تأتي من الكاش (hit). نُبطل الكاش فور تغيّر المخزون.</p>
+<div class="note"><b>نقطة مهمة (الاتساق):</b> cache-aside «eventually consistent».
+المصدر الموثوق دائمًا قاعدة البيانات (المحمية بالأقفال)، أما الكاش فقد يُظهر
+مخزونًا قديمًا لثوانٍ معدودة (حتى انتهاء الـ TTL) في حالة تداخل نادرة — وهذه
+مقايضة مقبولة لأن هدف الكاش تقليل الحمل لا أن يكون مصدر الحقيقة.</div>
+
+<h2>1.7 توزيع الأحمال (Load Balancing)</h2>
+<p><b>الفكرة:</b> موزّع (nginx) أمام عدة خوادم متطابقة يوزّع الطلبات بينها. نستخدم
+round-robin (بالتناوب). شرط ذلك أن تكون الخوادم <b>عديمة الحالة (stateless)</b>:
+لا تحفظ حالة محليًا، بل كلها في قاعدة البيانات و Redis، فيخدم أي خادم أي طلب.</p>
+<p><b>الإثبات:</b> ترويسة <code>X-Served-By</code> تُظهر اسم الخادم وتتبدّل
+(web1/web2).</p>
+
+<h2>1.8 إدارة الموارد: Pools، Semaphore، Back-pressure، Load Shedding</h2>
+<ul>
+  <li><b>Worker/Thread pool:</b> عدد ثابت من العمال/الخيوط يحدّ التوازي. عندنا
+      <code>gunicorn --workers 2 --threads 4</code> و <code>celery --concurrency 4</code>.</li>
+  <li><b>Semaphore (سيمافور):</b> عدّاد يسمح بعدد محدد من العمليات المتزامنة. عندنا
+      <code>BoundedSemaphore</code> يحدّ عمليات الشراء المتزامنة لكل عملية.</li>
+  <li><b>Back-pressure (ضغط عكسي):</b> عند الامتلاء، تنتظر الطلبات الزائدة قليلًا
+      بدل قبولها فورًا (يمنع الإغراق).</li>
+  <li><b>Load shedding (إسقاط الحمل):</b> إن استمر الإغراق ولم يتفرّغ مكان خلال
+      المهلة، نرفض بـ <b>HTTP 503</b> بدل الانهيار.</li>
+</ul>
+
+<h2>1.9 البرمجة الموجهة للجوانب (AOP)</h2>
+<p><b>الفكرة:</b> «الجوانب المتقاطعة» (مثل قياس الأداء والتسجيل) تتكرر عبر كثير
+من الدوال ولا علاقة لها بمنطق العمل. AOP يعزل الجانب مرة واحدة و«ينسجه»
+(weaving) في الأهداف عبر مُزخرِف، فيبقى منطق العمل نظيفًا.</p>
+<p><b>في المشروع:</b> المُزخرِف <code>@measure</code> يقيس زمن أي دالة يُطبّق عليها
+(around advice) ويجمّع الإحصاءات، والـ middleware يقيس زمن كل طلب HTTP.</p>
+
+<h2>1.10 القياس وتحديد الاختناقات (Benchmarking)</h2>
+<p>نقيس زمن استجابة العملية المهمة، نحدّد الاختناق (أبطأ جزء)، نحسّنه، ونقارن
+بالأرقام قبل/بعد. عندنا: الاختناق = استعلام قاعدة البيانات؛ الحل = Redis؛
+النتيجة ≈ 2.6× أسرع.</p>
+
+<!-- ============ 2. FILE WALKTHROUGH ============ -->
+<div class="pagebreak"></div>
+<h1>2. جولة في بنية المشروع (ملف بملف)</h1>
+<table>
+  <tr><th>الملف</th><th>ماذا يفعل؟ (لماذا هو مهم)</th></tr>
+  <tr><td><code>docker-compose.yml</code></td><td>يعرّف كل الخدمات: db, redis, migrate (ترحيل + بذر مرة واحدة), web1, web2, nginx, worker, beat — ويربط اعتمادياتها وفحوص صحّتها.</td></tr>
+  <tr><td><code>config/settings.py</code></td><td>إعدادات Django: قاعدة البيانات (Postgres)، الكاش (Redis)، Celery، ومتغيّرات المشروع (<code>LOCK_STRATEGY</code>، <code>MAX_CONCURRENT_CHECKOUTS</code>، <code>BATCH_CHUNK_SIZE</code>).</td></tr>
+  <tr><td><code>config/celery.py</code></td><td>تطبيق Celery + جدول beat (المهمة اليومية 00:00).</td></tr>
+  <tr><td><code>apps/core/aop.py</code></td><td>جانب AOP لقياس الأداء: المُزخرِف <code>@measure</code> + تجميع الإحصاءات (محمي بقفل).</td></tr>
+  <tr><td><code>apps/core/concurrency.py</code></td><td>المتطلب 2: المُزخرِف <code>@limit_concurrency</code> (سيمافور) + استثناء <code>CapacityExceeded</code>.</td></tr>
+  <tr><td><code>apps/core/middleware.py</code></td><td>يضيف لكل استجابة <code>X-Served-By</code> (إثبات التوزيع) و <code>X-Response-Time-ms</code> (AOP على مستوى الطلب).</td></tr>
+  <tr><td><code>apps/catalog/models.py</code></td><td>نموذج المنتج: <code>stock</code> (المورد المتنازع عليه) و <code>version</code> (للقفل المتفائل).</td></tr>
+  <tr><td><code>apps/catalog/cache.py</code> + <code>views.py</code></td><td>المتطلب 6: cache-aside على Redis + إبطال الكاش.</td></tr>
+  <tr><td><code>apps/orders/services.py</code></td><td><b>قلب المشروع:</b> دالة <code>checkout</code> — الأقفال (#7)، المعاملة (#8)، منع التضارب (#1)، السيمافور (#2)، تسليم المهام (#3).</td></tr>
+  <tr><td><code>apps/orders/tasks.py</code></td><td>المهام الخلفية: الفاتورة والإشعار (#3) + المهمة المجمّعة (#4).</td></tr>
+  <tr><td><code>apps/orders/management/commands/race_test.py</code></td><td>إثبات #1: مقارنة المسار غير الآمن بالآمن تحت 300 مشترٍ متزامن.</td></tr>
+  <tr><td><code>scripts/benchmark.py</code></td><td>المتطلب 10: قياس قبل/بعد الكاش.</td></tr>
+  <tr><td><code>scripts/locustfile.py</code></td><td>المتطلب 9: اختبار ضغط 100 مستخدم.</td></tr>
+  <tr><td><code>nginx.conf</code></td><td>المتطلب 5: upstream فيه web1+web2 (round-robin).</td></tr>
+</table>
+
+<!-- ============ 3. CHECKOUT FLOW ============ -->
+<div class="pagebreak"></div>
+<h1>3. تدفق عملية الشراء خطوة بخطوة (قلب المشروع)</h1>
+<p>هذا أهم جزء — إن فهمته فهمت المشروع. عند <code>POST /api/orders/checkout/</code>:</p>
+<ol>
+  <li>تستقبل الـ view الطلب وتتحقق من المستخدم، ثم تستدعي <code>checkout(user, items)</code>.</li>
+  <li><b>السيمافور (#2):</b> <code>@limit_concurrency</code> يحاول حجز «مكان». إن
+      امتلأت الأماكن لمدة المهلة → <code>CapacityExceeded</code> → ردّ 503.</li>
+  <li><b>المعاملة (#8):</b> يفتح <code>transaction.atomic()</code> — كل ما بداخله
+      ذرّي.</li>
+  <li><b>القفل (#1، #7):</b> لكل منتج، إمّا <code>select_for_update()</code>
+      (متشائم) أو <code>UPDATE ... WHERE version=?</code> (متفائل). يتحقّق من توفّر
+      المخزون، ثم يخصمه ويزيد <code>version</code>.</li>
+  <li>ينشئ الطلب <code>Order</code> وعناصره، ويحسب الإجمالي («الدفع» محاكى وينجح
+      داخل نفس المعاملة).</li>
+  <li><b>بعد نجاح الـ commit فقط</b> (<code>transaction.on_commit</code>): يُرسِل
+      مهمتي الفاتورة والإشعار إلى Celery (#3)، ويُبطل كاش المنتجات (#6).</li>
+  <li>يعيد الرد للمستخدم (201). لو نقص المخزون → 409؛ لو السعة ممتلئة → 503.</li>
+</ol>
+<div class="key"><b>لماذا <code>on_commit</code>؟</b> حتى لا نُرسل فاتورة لطلبٍ قد
+يُلغى (rollback). نرسل المهام فقط بعد أن تُثبَّت المعاملة فعلًا.</div>
+
+<h3>مقتطف مبسّط (المسار المتشائم):</h3>
+<pre><code>with transaction.atomic():                     # &gt;&gt;&gt; SYNC POINT: حدود المعاملة (ACID)
+    for product_id, qty in sorted(items.items()):
+        product = Product.objects.select_for_update().get(pk=product_id)  # &gt;&gt;&gt; SYNC POINT: قفل الصف
+        if product.stock &lt; qty:
+            raise InsufficientStock(product_id)  # -&gt; 409
+        product.stock -= qty
+        product.version += 1
+        product.save(update_fields=["stock", "version"])
+    order = Order.objects.create(user=user, total=total, status="PAID")
+    ...
+    transaction.on_commit(enqueue_invoice_and_notification_and_cache_invalidation)</code></pre>
+
+<!-- ============ 4. ENGINEERING DECISIONS ============ -->
+<div class="pagebreak"></div>
+<h1>4. القرارات الهندسية ولماذا</h1>
+<table>
+  <tr><th>القرار</th><th>البديل</th><th>لماذا اخترناه</th></tr>
+  <tr><td>قفل متشائم افتراضيًا</td><td>متفائل</td><td>المخزون مورد عالي التنافس ومعاملته قصيرة؛ المتشائم يسلسل التعديلات بنظافة وبلا محاولات إعادة، فالنتيجة صحيحة ومضمونة تحت الضغط.</td></tr>
+  <tr><td>round-robin للتوزيع</td><td>least_conn / IP hash</td><td>الخوادم عديمة الحالة ومتكافئة، فالتناوب أبسط وأعدل وكافٍ؛ يمكن التحويل بسطر واحد.</td></tr>
+  <tr><td>cache-aside</td><td>write-through</td><td>أبسط نمط وأكثرها شيوعًا؛ يكفي لتقليل حمل القراءة مع إبطال عند الكتابة.</td></tr>
+  <tr><td>المعالجة على دفعات (chunks)</td><td>تحميل كل السجلات</td><td>لإبقاء الذاكرة ثابتة مهما كبرت المبيعات.</td></tr>
+  <tr><td>سيمافور + خيوط gunicorn</td><td>عمليات مفردة فقط</td><td>الخيوط تتيح طلبات متزامنة داخل العملية فيصبح للسيمافور معنى فعلي (يحدّ ويُسقط الحمل).</td></tr>
+  <tr><td>PostgreSQL</td><td>SQLite</td><td>SQLite يقفل الملف كله ولا يصمد تحت 100 مستخدم؛ Postgres يدعم أقفال الصفوف والتزامن الحقيقي.</td></tr>
+  <tr><td><code>on_commit</code> للمهام</td><td>استدعاء مباشر</td><td>منع إرسال مهام لطلب جرى التراجع عنه.</td></tr>
+  <tr><td>Docker Compose</td><td>تشغيل يدوي</td><td>تشغيل كل الخدمات (Postgres/Redis/nginx/Celery) بأمر واحد وبيئة موحّدة.</td></tr>
+</table>
+
+<!-- ============ 5. Q&A ============ -->
+<div class="pagebreak"></div>
+<h1>5. أسئلة المقابلة المتوقعة وإجاباتها</h1>
+
+<div class="q">س1: ما هي مشكلة Race Condition وكيف عالجتها؟</div>
+<div class="a">عندما يعدّل عدة مستخدمين نفس المخزون في وقت متداخل تضيع تحديثات
+ويحدث بيع زائد. عالجتها بجعل «اقرأ-عدّل-اكتب» ذرّيًا عبر قفل على صف المنتج داخل
+معاملة. أثبتّ ذلك بأمر <code>race_test</code>: بلا قفل ضاع ~80 تحديثًا، ومع القفل
+صفر بيع زائد (100 نجحت من 300، والباقي رُفض بشكل صحيح).</div>
+
+<div class="q">س2: ما الفرق بين القفل المتفائل والمتشائم؟ ولماذا اخترت المتشائم؟</div>
+<div class="a">المتشائم يقفل الصف قبل التعديل (<code>SELECT FOR UPDATE</code>)
+فينتظر الآخرون؛ المتفائل لا يقفل بل يتحقق عند الكتابة عبر
+<code>WHERE version=?</code> ويعيد المحاولة عند التضارب. اخترت المتشائم افتراضيًا
+لأن المخزون عالي التنافس ومعاملته قصيرة، فالتسلسل النظيف أضمن من كثرة المحاولات.
+لكنني دعمت الاثنين (قابلين للتبديل بـ <code>LOCK_STRATEGY</code>).</div>
+
+<div class="q">س3: كيف تضمن أن الشراء «كل شيء أو لا شيء» (ACID)؟</div>
+<div class="a">لفّيت العملية المركّبة (خصم المخزون + إنشاء الطلب + الدفع) في
+<code>transaction.atomic()</code>. أي استثناء بالداخل يُلغي كل شيء (rollback)،
+فلا يبقى طلب بلا خصم مخزون ولا خصم بلا طلب.</div>
+
+<div class="q">س4: أين تستخدم المعالجة غير المتزامنة ولماذا؟</div>
+<div class="a">إصدار الفاتورة وإرسال الإشعار — لا يحتاج المستخدم انتظارهما. أنقلهما
+إلى Celery (طابور Redis) ليعالجهما عامل في الخلفية، فيعود الرد فورًا. أرسلها عبر
+<code>transaction.on_commit</code> حتى لا تُرسَل لطلب جرى التراجع عنه.</div>
+
+<div class="q">س5: كيف تعالج البيانات الضخمة؟ ولماذا «دفعات»؟</div>
+<div class="a">وظيفة خلفية يومية تمرّ على عناصر طلبات اليوم على دفعات من 100 عبر
+ترقيم مفتاحي (<code>id &gt; last_id</code>)، فتبقى الذاكرة ثابتة مهما كبرت
+المبيعات، بدل تحميل كل السجلات دفعة واحدة. مجدوَلة عبر Celery beat.</div>
+
+<div class="q">س6: كيف تثبت أن التوزيع على الخوادم يعمل فعلًا؟</div>
+<div class="a">nginx يوزّع بـ round-robin على web1 و web2. أضفت ترويسة
+<code>X-Served-By</code> تُظهر اسم الخادم المجيب؛ عند تكرار الطلب تتبدّل بين
+web1 و web2 (جرّبت 20 طلبًا: 12/8). الخوادم عديمة الحالة فأي خادم يخدم أي طلب.</div>
+
+<div class="q">س7: ما استراتيجية التخزين المؤقت؟ وماذا عن البيانات القديمة؟</div>
+<div class="a">cache-aside على Redis: اقرأ من الكاش، وعند الإخفاق اقرأ من القاعدة
+وخزّن، وأبطل عند تغيّر المخزون. النموذج eventually consistent: المصدر الموثوق
+للمخزون هو قاعدة البيانات (المحمية بالأقفال، فلا بيع زائد أبدًا)، أما استجابة
+القراءة فقد تتأخر ثوانٍ (حتى TTL) في حالة نادرة — مقايضة مقبولة لأن الكاش لتقليل
+الحمل لا ليكون مصدر الحقيقة.</div>
+
+<div class="q">س8: كيف تتحكم بالموارد كي لا ينهار النظام؟</div>
+<div class="a">طبقتان: على مستوى البنية عدد محدود من العمال والخيوط
+(<code>--workers 2 --threads 4</code> و <code>--concurrency 4</code>)؛ وعلى مستوى
+التطبيق سيمافور يحدّ عمليات الشراء المتزامنة لكل عملية، يطبّق ضغطًا عكسيًا
+(ينتظر مكانًا) ثم يُسقط الحمل بـ 503 عند الإغراق المستمر — أي «تدهور رشيق» بدل
+الانهيار.</div>
+
+<div class="q">س9: ما المقصود بـ AOP وأين طبّقته؟</div>
+<div class="a">برمجة موجهة للجوانب: عزل «جانب متقاطع» (قياس الأداء) في مكان واحد
+وتطبيقه عبر مُزخرِف بدل تكراره. طبّقته بالمُزخرِف <code>@measure</code> الذي يقيس
+زمن أي دالة ويجمّع الإحصاءات (avg/max/count)، وبـ middleware يضيف
+<code>X-Response-Time-ms</code> لكل طلب. الإحصاءات الحيّة عبر
+<code>/api/catalog/perf-stats/</code>.</div>
+
+<div class="q">س10: ما الاختناق الذي وجدته وكيف حسّنته؟ بالأرقام.</div>
+<div class="a">الاختناق: استعلام قاعدة البيانات على كل قراءة لقائمة المنتجات.
+الحل: طبقة Redis (cache-aside). النتيجة: المتوسط من ~20ms إلى ~8ms، أي أسرع
+بنحو 61% (تسريع ≈ 2.6×). قِسته بـ <code>scripts/benchmark.py</code> (قبل = مع
+<code>?nocache=1</code>، بعد = من الكاش).</div>
+
+<div class="q">س11: كم مستخدمًا متزامنًا يتحمّل النظام؟ وكيف اختبرت؟</div>
+<div class="a">اختبرته بـ Locust: 100 مستخدم متزامن لمدة 60 ثانية عبر nginx،
+1266 طلبًا بصفر فشل (0%) وصفر فقدان بيانات. ارتفع زمن الاستجابة (تدهور رشيق)
+لكنه لم ينهَر، وهو سلوك متوقّع بسبب سقف الموارد المقصود.</div>
+
+<div class="q">س12: ما هي «نقاط التزامن» في كودك؟</div>
+<div class="a">المواضع الحرجة الموسومة بـ <code>&gt;&gt;&gt; SYNC POINT</code>: حدود
+المعاملة <code>atomic()</code>، القفل <code>select_for_update()</code>،
+المقارنة-والتعيين <code>WHERE version=?</code>، السيمافور، وقفل إحصاءات AOP.</div>
+
+<div class="q">س13: لماذا PostgreSQL وليس SQLite؟</div>
+<div class="a">SQLite يقفل قاعدة البيانات كلها عند الكتابة ولا يصمد تحت 100 مستخدم
+متزامن، ولا يدعم <code>SELECT FOR UPDATE</code> الحقيقي على مستوى الصف. Postgres
+يدعم أقفال الصفوف والتزامن العالي والمعاملات القوية.</div>
+
+<div class="q">س14: ماذا يحدث لو فشل الدفع في منتصف الشراء؟</div>
+<div class="a">بما أن كل شيء داخل <code>transaction.atomic()</code>، يرفع الاستثناء
+ويُلغى كل ما تم (خصم المخزون، إنشاء الطلب) تلقائيًا. ولأن المهام غير المتزامنة
+تُرسَل في <code>on_commit</code>، لن تُرسَل فاتورة أصلًا.</div>
+
+<div class="q">س15: كيف يصبح للسيمافور معنى مع gunicorn؟</div>
+<div class="a">عمال gunicorn من نوع sync يعالج كل منها طلبًا واحدًا في كل مرة، فلن
+يجتمع طلبا شراء في عملية واحدة وما كان السيمافور ليُفعَّل. لذلك استخدمت خيوطًا
+(<code>--threads 4</code>) فتتعالج عدة طلبات في العملية الواحدة، فيصبح السيمافور
+فعّالًا (يحدّ المتزامن ويُسقط الحمل بـ 503).</div>
+
+<div class="q">س16: لماذا المهمة المجدوَلة تجرد «أمس» وليس «اليوم»؟</div>
+<div class="a">لأنها تعمل عند منتصف الليل (00:00)، فلحظة تشغيلها يكون اليوم الجديد
+بدأ للتو وفارغًا. فالصحيح أن تجرد اليوم الذي انتهى للتو (أمس). أما التشغيل
+اليدوي للعرض فيمرّر تاريخ اليوم صراحةً ليُظهر مبيعات اليوم.</div>
+
+<!-- ============ 6. DEMO ============ -->
+<div class="pagebreak"></div>
+<h1>6. سيناريو العرض الحي في المقابلة</h1>
+<ol>
+  <li><b>التشغيل:</b> <code>docker compose up --build</code> ثم افتح
+      <code>http://localhost:8080</code>.</li>
+  <li><b>توزيع الأحمال:</b> كرّر طلب المنتجات وأظهِر <code>X-Served-By</code>
+      يتبدّل بين web1/web2.</li>
+  <li><b>الكاش:</b> أظهِر <code>X-Cache: MISS</code> أول مرة ثم <code>HIT</code>.</li>
+  <li><b>Race Condition:</b> شغّل <code>race_test</code> وأظهِر الفرق بين المسار
+      غير الآمن والآمن.</li>
+  <li><b>غير المتزامن:</b> نفّذ شراءً ثم اعرض <code>docker compose logs worker</code>
+      لرؤية الفاتورة والإشعار.</li>
+  <li><b>المهمة المجمّعة:</b> استدعِ <code>run-daily-batch</code> وأظهِر معالجة
+      الدفعات في سجل العامل.</li>
+  <li><b>الضغط:</b> شغّل Locust بـ 100 مستخدم وأظهِر 0% فشل.</li>
+  <li><b>القياس:</b> شغّل <code>benchmark.py</code> وأظهِر الفرق قبل/بعد.</li>
+  <li><b>سلامة البيانات:</b> أظهِر أن <code>المخزون + المباع = الابتدائي</code>.</li>
+</ol>
+
+<h1>7. نقاط قد تُسأل عنها (وكيف تدافع)</h1>
+<div class="box">
+<ul>
+  <li><b>«الكاش قد يُظهر مخزونًا قديمًا»</b> — صحيح، لثوانٍ فقط (TTL)، والمصدر
+      الموثوق هو قاعدة البيانات المحمية بالأقفال، فلا بيع زائد أبدًا. مقايضة واعية.</li>
+  <li><b>«زمن الاستجابة مرتفع تحت الضغط»</b> — هذا «تدهور رشيق» مقصود: سقف الموارد
+      يمنع الانهيار؛ يمكن رفع العمال/الخوادم لتقليله (مقايضة موارد مقابل سرعة).</li>
+  <li><b>«503 نادر الظهور عبر HTTP»</b> — لأن الضغط العكسي يمتصّ الدفعات السريعة؛
+      503 يظهر فقط عند الإغراق المستمر، وأثبتّ آليته باختبار مباشر للسيمافور.</li>
+  <li><b>«لماذا لم تكثر الوظائف؟»</b> — المطلوب التركيز على المتطلبات غير الوظيفية
+      لا كثرة الوظائف؛ الوظائف بالحد الأدنى الكافي لتطبيقها.</li>
+</ul>
+</div>
+
+<div class="key" style="margin-top:18px">
+بالتوفيق — إن فهمت «قلب المشروع» (تدفق الشراء في القسم 3) و«القرارات الهندسية»
+(القسم 4) و«الأسئلة» (القسم 5)، تكون جاهزًا للإجابة على أي سؤال في المقابلة.
+</div>
+
+</body>
+</html>

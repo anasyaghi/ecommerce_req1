@@ -1,0 +1,357 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>تقرير مشروع — محرك المعالجة عالي الأداء للتجارة الإلكترونية</title>
+<style>
+  @page { size: A4; margin: 1.9cm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl;
+         color:#1a1a1a; line-height:1.85; font-size:12pt; margin:0; }
+  h1,h2,h3,h4 { color:#0b3d63; line-height:1.45; }
+  h1 { font-size:19pt; border-bottom:3px solid #0b3d63; padding-bottom:6px; margin-top:0;}
+  h2 { font-size:15pt; margin-top:1.5em; border-right:6px solid #0b3d63; padding-right:10px; }
+  h3 { font-size:13pt; color:#13598f; margin-top:1.1em; }
+  h4 { font-size:12pt; color:#13598f; margin:.6em 0 .2em; }
+  p { margin:.5em 0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:10.7pt; }
+  th,td { border:1px solid #b9c4cf; padding:7px 9px; text-align:right; vertical-align:top; }
+  th { background:#0b3d63; color:#fff; }
+  tr:nth-child(even) td { background:#f1f5f9; }
+  code { font-family:Consolas,'Courier New',monospace; direction:ltr; unicode-bidi:embed;
+         background:#eef2f6; padding:1px 4px; border-radius:3px; font-size:10pt; }
+  pre { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:6px;
+        direction:ltr; text-align:left; overflow:auto; font-size:9.5pt; line-height:1.5; }
+  pre code { background:transparent; color:inherit; padding:0; }
+  ul,ol { padding-right:22px; margin:.4em 0; }
+  li { margin:.25em 0; }
+  .cover { text-align:center; padding-top:22%; height:100vh; page-break-after:always; }
+  .cover h1 { border:none; font-size:27pt; color:#0b3d63; }
+  .cover .en { font-size:15pt; color:#555; margin-top:6px; font-style:italic; }
+  .cover .sub { font-size:14pt; color:#333; margin-top:26px; }
+  .cover .meta { margin-top:46px; font-size:13pt; line-height:2.4; display:inline-block; text-align:right; }
+  .cover .meta b { color:#0b3d63; }
+  .ok { color:#15803d; font-weight:bold; }
+  .bad { color:#b91c1c; font-weight:bold; }
+  .box { background:#f8fafc; border:1px solid #d4dde6; border-radius:6px; padding:8px 14px; margin:10px 0; }
+  .note { background:#fff7ed; border-right:4px solid #ea8a3c; border-radius:6px; padding:8px 14px; margin:10px 0; }
+  .pagebreak { page-break-before:always; }
+  h2,h3 { page-break-after:avoid; }
+  table, pre, .box, .note { page-break-inside:avoid; }
+  .diagram { font-family:Consolas,monospace; direction:ltr; text-align:left; font-size:9pt;
+             background:#f4f7fa; border:1px solid #d4dde6; border-radius:6px; padding:10px; line-height:1.25; white-space:pre; }
+  .toc li { margin:.3em 0; }
+  .small { font-size:10pt; color:#555; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <h1>محرك المعالجة عالي الأداء<br>لنظام التجارة الإلكترونية</h1>
+  <div class="en">High-Performance E-Commerce Backend Engine</div>
+  <div class="sub">تقرير مشروع مادة البرمجة المتوازية — الفصل الدراسي 2026</div>
+  <div class="meta">
+    <b>اسم الطالب:</b> ............................................<br>
+    <b>الرقم الجامعي:</b> ............................................<br>
+    <b>المُشرف / المدرّس:</b> ............................................<br>
+    <b>التاريخ:</b> 21 / 06 / 2026
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<h1>المحتويات</h1>
+<ol class="toc">
+  <li>مقدمة وفكرة المشروع</li>
+  <li>أهداف المشروع</li>
+  <li>التقنيات المستخدمة</li>
+  <li>البنية المعمارية (Architecture)</li>
+  <li>المتطلبات الوظيفية</li>
+  <li>المتطلبات غير الوظيفية العشرة — التطبيق والإثبات</li>
+  <li>ملاحظات التوثيق: AOP، نقاط التزامن، العرض الحي</li>
+  <li>النتائج والاختبارات (أرقام فعلية)</li>
+  <li>كيفية التشغيل والتحقق</li>
+  <li>هيكل ملفات المشروع</li>
+  <li>الخلاصة</li>
+</ol>
+
+<!-- ============ 1 ============ -->
+<div class="pagebreak"></div>
+<h1>1. مقدمة وفكرة المشروع</h1>
+<p>
+يهدف المشروع إلى بناء نظام متكامل لمنظومة تجارة إلكترونية قادرة على التعامل مع
+آلاف الطلبات المتزامنة. التركيز الأساسي ليس على كثرة الوظائف أو تنوّع الصفحات،
+بل على تطبيق المفاهيم المتعلّقة بـ<b>المتطلبات غير الوظيفية</b>: الأداء، حماية
+البيانات أثناء التزامن، إدارة الموارد، وأتمتة العمليات الخلفية — لضمان استقرار
+النظام تحت الضغط العالي.
+</p>
+<p>
+لذلك صُمِّمت الوظائف الأساسية (تسجيل المستخدمين، عرض المنتجات، السلة، إتمام
+الطلب والدفع، إدارة المخزون) بالحد الأدنى الكافي لتطبيق المتطلبات غير الوظيفية
+العشرة المطلوبة، مع إثبات عملي لكل متطلب.
+</p>
+
+<!-- ============ 2 ============ -->
+<h1>2. أهداف المشروع</h1>
+<ul>
+  <li>منع <b>تضارب البيانات (Race Condition)</b> عند تعديل المخزون من عدة مستخدمين في آن واحد.</li>
+  <li>التحكم بعدد العمليات المتوازية لتجنّب استهلاك الموارد حتى الانهيار، ودون إبطاء الاستجابة.</li>
+  <li>نقل المهام الثقيلة (الفواتير، الإشعارات) خارج مسار الطلب عبر طوابير غير متزامنة.</li>
+  <li>معالجة البيانات الضخمة على دفعات (Batch) في وظيفة خلفية.</li>
+  <li>محاكاة توزيع الأحمال على أكثر من خادم.</li>
+  <li>دمج طبقة تخزين مؤقت موزّع (Redis) لتقليل الضغط على قاعدة البيانات.</li>
+  <li>تطبيق الأقفال (المتفائل/المتشائم) وضمان سلامة المعاملات (ACID).</li>
+  <li>إثبات الاستقرار تحت الضغط (100 مستخدم متزامن) وقياس الأداء وتحديد الاختناقات.</li>
+</ul>
+
+<!-- ============ 3 ============ -->
+<h1>3. التقنيات المستخدمة</h1>
+<table>
+  <tr><th>المكوّن</th><th>التقنية</th><th>الدور في المشروع</th></tr>
+  <tr><td>إطار العمل</td><td>Django 4.2 + Django REST Framework</td><td>بناء واجهات الـ API الخلفية</td></tr>
+  <tr><td>قاعدة البيانات</td><td>PostgreSQL 16</td><td>سلامة المعاملات (ACID) والأقفال على مستوى الصف</td></tr>
+  <tr><td>التخزين المؤقت + الوسيط</td><td>Redis 7</td><td>كاش موزّع + وسيط رسائل لـ Celery</td></tr>
+  <tr><td>المهام الخلفية</td><td>Celery 5 (worker + beat)</td><td>الطوابير غير المتزامنة + المهمة المجمّعة المجدوَلة</td></tr>
+  <tr><td>خادم التطبيق</td><td>Gunicorn</td><td>تشغيل خادمي التطبيق web1 و web2</td></tr>
+  <tr><td>موزّع الأحمال</td><td>nginx</td><td>توزيع الطلبات على الخادمين (round-robin)</td></tr>
+  <tr><td>اختبار الضغط</td><td>Locust</td><td>محاكاة 100 مستخدم متزامن</td></tr>
+  <tr><td>التشغيل</td><td>Docker Compose</td><td>تشغيل كل الخدمات بأمر واحد</td></tr>
+</table>
+
+<!-- ============ 4 ============ -->
+<div class="pagebreak"></div>
+<h1>4. البنية المعمارية (Architecture)</h1>
+<p>النظام مجموعة خدمات متعاونة عبر Docker Compose، وخادما التطبيق عديما الحالة
+(stateless) لأن كل الحالة المشتركة في PostgreSQL و Redis، فيخدم أي خادم أي طلب:</p>
+
+<div class="diagram">                          +--------------------+
+   Client / Stress tools ->|   nginx  (LB :8080)|
+                          +---------+----------+
+                       round-robin distribution
+                  +----------------+----------------+
+                  v                                 v
+         +-----------------+               +-----------------+
+         | web1 (gunicorn) |               | web2 (gunicorn) |   2 workers x 4 threads
+         +--------+--------+               +--------+--------+
+                  +---------------+-------------------+
+            +--------------------+--------------------+
+            v                    v                    v
+   +----------------+   +----------------+   +---------------------+
+   |  PostgreSQL    |   |     Redis      |   |  Celery worker+beat |
+   | (ACID + Locks) |   | (Cache+Broker) |   | (Async + Batch job) |
+   +----------------+   +----------------+   +---------------------+</div>
+
+<h3>الطبقات داخل التطبيق</h3>
+<table>
+  <tr><th>الحزمة</th><th>المسؤولية</th></tr>
+  <tr><td><code>apps/core</code></td><td>الجوانب المتقاطعة: AOP لمراقبة الأداء، تحديد التزامن (سيمافور)، middleware</td></tr>
+  <tr><td><code>apps/accounts</code></td><td>تسجيل المستخدمين</td></tr>
+  <tr><td><code>apps/catalog</code></td><td>المنتجات + طبقة التخزين المؤقت</td></tr>
+  <tr><td><code>apps/orders</code></td><td>السلة، الشراء، المخزون، الأقفال، المعاملات، المهام الخلفية</td></tr>
+</table>
+<p>منطق الشراء الحسّاس معزول في طبقة خدمة واحدة <code>apps/orders/services.py</code>
+لتجميع كل <b>نقاط التزامن</b> في مكان واضح.</p>
+
+<!-- ============ 5 ============ -->
+<h1>5. المتطلبات الوظيفية</h1>
+<p>صُمِّمت بالحد الأدنى الكافي لتطبيق المتطلبات غير الوظيفية:</p>
+<table>
+  <tr><th>الوظيفة</th><th>نقطة الوصول (API)</th></tr>
+  <tr><td>تسجيل مستخدم</td><td><code>POST /api/accounts/register/</code></td></tr>
+  <tr><td>عرض المنتجات</td><td><code>GET /api/catalog/products/</code></td></tr>
+  <tr><td>تفاصيل منتج</td><td><code>GET /api/catalog/products/&lt;id&gt;/</code></td></tr>
+  <tr><td>السلة (عرض/إضافة)</td><td><code>GET|POST /api/orders/cart/</code></td></tr>
+  <tr><td>إتمام الشراء والدفع</td><td><code>POST /api/orders/checkout/</code></td></tr>
+  <tr><td>إدارة المخزون</td><td>حقل <code>stock</code> في المنتج + لوحة <code>/admin/</code></td></tr>
+</table>
+
+<!-- ============ 6 ============ -->
+<div class="pagebreak"></div>
+<h1>6. المتطلبات غير الوظيفية العشرة</h1>
+<table>
+  <tr><th>#</th><th>المتطلب</th><th>مكان التطبيق</th></tr>
+  <tr><td>1</td><td>حماية البيانات من التضارب (Race Condition)</td><td><code>orders/services.py</code> + إثبات <code>race_test</code></td></tr>
+  <tr><td>2</td><td>إدارة الموارد / التحكم بالسعة</td><td><code>core/concurrency.py</code> + إعدادات gunicorn/celery</td></tr>
+  <tr><td>3</td><td>المعالجة غير المتزامنة (Async Queues)</td><td><code>orders/tasks.py</code> عبر <code>transaction.on_commit</code></td></tr>
+  <tr><td>4</td><td>المعالجة المجمّعة (Batch)</td><td><code>tasks.py: process_daily_sales</code> + Celery beat</td></tr>
+  <tr><td>5</td><td>توزيع الأحمال (Load Distribution)</td><td><code>nginx.conf</code> + ترويسة <code>X-Served-By</code></td></tr>
+  <tr><td>6</td><td>التخزين المؤقت الموزّع</td><td><code>catalog/cache.py</code> + <code>catalog/views.py</code></td></tr>
+  <tr><td>7</td><td>التحكم بالأقفال (Optimistic/Pessimistic)</td><td><code>orders/services.py</code></td></tr>
+  <tr><td>8</td><td>سلامة المعاملات (ACID)</td><td><code>orders/services.py</code> (<code>transaction.atomic</code>)</td></tr>
+  <tr><td>9</td><td>اختبار الضغط (Stress Testing)</td><td><code>scripts/locustfile.py</code></td></tr>
+  <tr><td>10</td><td>القياس وتحديد الاختناقات</td><td><code>scripts/benchmark.py</code></td></tr>
+</table>
+
+<h3>1) حماية البيانات من التضارب (Concurrent Access &amp; Data Integrity)</h3>
+<p>عند شراء عدة مستخدمين لنفس المنتج في آن واحد، نضمن عدم البيع الزائد عبر تنفيذ
+خصم المخزون داخل معاملة محميّة بقفل على مستوى الصف. الإثبات في الأمر
+<code>race_test</code> الذي يقارن مسارًا غير آمن (بلا قفل) بالمسار الآمن.</p>
+
+<h3>2) إدارة الموارد والتحكم بالسعة (Resource Management)</h3>
+<p>طبقتان من التحكم: (أ) على مستوى البنية: <code>gunicorn --workers 2 --threads 4</code>
+لكل خادم (8 طلبات متزامنة كحد أقصى) و <code>celery --concurrency 4</code>؛ (ب) على
+مستوى التطبيق: سيمافور محدود <code>BoundedSemaphore</code> يحدّ عمليات الشراء
+المتزامنة لكل عملية، فيطبّق ضغطًا عكسيًا (back-pressure) ثم يُسقط الحمل
+(HTTP 503) عند الإغراق المستمر بدل الانهيار.</p>
+
+<h3>3) المعالجة غير المتزامنة (Asynchronous Queues)</h3>
+<p>بعد نجاح الشراء، تُسلَّم مهمتا «إصدار الفاتورة» و«إرسال الإشعار» إلى عامل Celery
+عبر <code>transaction.on_commit</code> (حتى لا تُنفَّذ على طلب جرى التراجع عنه)،
+فلا ينتظرهما المستخدم.</p>
+
+<h3>4) المعالجة على دفعات (Batch Processing)</h3>
+<p>وظيفة خلفية مجدوَلة يوميًا تجرد مبيعات اليوم وتعالجها على «دفعات» (Chunks) بحجم
+ثابت (100 سجل) باستخدام ترقيم مفتاحي (keyset pagination)، فيبقى استهلاك الذاكرة
+ثابتًا مهما كبر حجم المبيعات، وتُنتج تقرير مبيعات يومي لكل منتج.</p>
+
+<h3>5) توزيع الأحمال (Load Distribution)</h3>
+<p>يوزّع nginx الطلبات بين الخادمين المتطابقين بخوارزمية round-robin. تُثبَت
+القسمة عمليًا عبر ترويسة <code>X-Served-By</code> التي تُظهر اسم الخادم المجيب
+(web1/web2) وتتبدّل مع الطلبات. الخوادم عديمة الحالة فأي خادم يخدم أي طلب.</p>
+
+<h3>6) التخزين المؤقت الموزّع (Distributed Caching)</h3>
+<p>نمط cache-aside على Redis: نقرأ من الكاش أولًا، وعند الإخفاق نقرأ من قاعدة
+البيانات ونخزّن. تُبطَل المداخل المتأثّرة فور تغيّر المخزون. النموذج
+<i>eventually consistent</i> (المصدر الموثوق هو قاعدة البيانات)، وترويسة
+<code>X-Cache: HIT/MISS</code> تُظهر حالة الكاش.</p>
+
+<h3>7) التحكم بالأقفال (Concurrency Control)</h3>
+<p>دعمنا الاستراتيجيتين، قابلتين للتبديل عبر <code>LOCK_STRATEGY</code>:</p>
+<ul>
+  <li><b>المتشائم (Pessimistic):</b> <code>SELECT ... FOR UPDATE</code> يأخذ قفل
+      كتابة على صف المنتج فيمنع أي معاملة أخرى من تعديله حتى الـ commit.</li>
+  <li><b>المتفائل (Optimistic):</b> <code>UPDATE ... WHERE version = ?</code>
+      (مقارنة-وتعيين)؛ إن تغيّرت النسخة نُعيد المحاولة.</li>
+</ul>
+
+<h3>8) سلامة المعاملات (Transaction Integrity / ACID)</h3>
+<p>العملية المركّبة (خصم المخزون + إنشاء الطلب + الدفع) داخل
+<code>transaction.atomic()</code>: إمّا أن تنجح كلها أو تفشل كلها وتُلغى، حتى تحت
+الوصول المتزامن.</p>
+
+<h3>9) اختبار الاستقرار تحت الضغط (Stress Testing)</h3>
+<p>اختبار Locust يحاكي 100 مستخدم متزامن عبر موزّع الأحمال بمزيج قراءة وكتابة،
+لإثبات الخدمة دون انهيار أو فقدان بيانات (انظر القسم 8).</p>
+
+<h3>10) القياس وتحديد الاختناقات (Benchmarking)</h3>
+<p>قياس زمن استجابة عرض المنتجات قبل/بعد التخزين المؤقت، تحديد الاختناق
+(استعلام قاعدة البيانات) وإثبات التحسين بالأرقام (انظر القسم 8).</p>
+
+<!-- ============ 7 ============ -->
+<div class="pagebreak"></div>
+<h1>7. ملاحظات التوثيق</h1>
+
+<h3>أ) البرمجة الموجهة للجوانب (AOP) لمراقبة الأداء</h3>
+<p>قياس الأداء «جانب متقاطع» (cross-cutting concern) لا علاقة له بمنطق العمل لكننا
+نريده حول دوال كثيرة. بدل تكرار كود القياس في كل دالة، عزلناه مرة واحدة في
+<code>apps/core/aop.py</code> وطبّقناه عبر مُزخرِف <code>@measure</code> (نصيحة
+محيطة «around advice») يقيس زمن التنفيذ ويسجّله ويجمّع الإحصاءات. وعلى مستوى
+الطلب، يضيف <code>ServerIdentityMiddleware</code> ترويسة
+<code>X-Response-Time-ms</code> لكل استجابة. الإحصاءات الحيّة عبر
+<code>GET /api/catalog/perf-stats/</code>.</p>
+
+<h3>ب) نقاط التزامن (Synchronization Points)</h3>
+<p>كل نقطة حرجة موسومة في الكود بتعليق <code>&gt;&gt;&gt; SYNC POINT</code>، أبرزها:
+حدود المعاملة <code>transaction.atomic()</code>، القفل <code>select_for_update()</code>،
+المقارنة-والتعيين <code>WHERE version=?</code>، والسيمافور المحدود.</p>
+
+<h3>ج) العرض التجريبي الحي</h3>
+<p>النظام يدعم العرض المباشر: لوحة الإدارة لمراقبة قاعدة البيانات، أمر
+<code>race_test</code> لمحاكاة الضغط على صف واحد، وتشغيل المهمة المجمّعة يدويًا،
+ومراقبة سلوك العامل والخيوط عبر <code>docker compose logs</code>.</p>
+
+<!-- ============ 8 ============ -->
+<h1>8. النتائج والاختبارات (أرقام فعلية)</h1>
+
+<h3>8.1 إثبات معالجة Race Condition (المتطلبان 1 و 7)</h3>
+<p>300 مشترٍ متزامن، مخزون ابتدائي 100، كل واحد يشتري وحدة:</p>
+<table>
+  <tr><th>المسار</th><th>المخزون النهائي</th><th>النتيجة</th></tr>
+  <tr><td>غير آمن (بلا قفل)</td><td>75–81 (يفترض 0)</td><td class="bad">فقدان تحديثات / بيع زائد</td></tr>
+  <tr><td>آمن — قفل متشائم</td><td>0</td><td class="ok">100 نجحت، 200 رُفضت — لا بيع زائد</td></tr>
+  <tr><td>آمن — قفل متفائل</td><td>0</td><td class="ok">100 نجحت، 200 رُفضت — لا بيع زائد</td></tr>
+</table>
+<p>التحقق: المخزون لا يصبح سالبًا، والمبيعات = <code>min(المخزون, المشترين)</code>،
+والمخزون النهائي = الابتدائي − المباع. ✓</p>
+
+<h3>8.2 القياس قبل/بعد التخزين المؤقت (المتطلب 10)</h3>
+<p>200 طلب لكل حالة عبر nginx:</p>
+<table>
+  <tr><th>الحالة</th><th>المتوسط</th><th>p95</th></tr>
+  <tr><td>قبل (PostgreSQL مباشرة)</td><td>19.99 ms</td><td>21.24 ms</td></tr>
+  <tr><td>بعد (Redis cache)</td><td>7.82 ms</td><td>8.64 ms</td></tr>
+</table>
+<p><b>الاختناق:</b> الاستعلام المباشر من قاعدة البيانات على كل قراءة.
+<b>الحل:</b> طبقة Redis. <b>النتيجة:</b> أسرع بنحو 61% (تسريع ≈ 2.6×).</p>
+
+<h3>8.3 اختبار الضغط (المتطلب 9)</h3>
+<table>
+  <tr><th>المقياس</th><th>القيمة</th></tr>
+  <tr><td>المستخدمون المتزامنون</td><td>100</td></tr>
+  <tr><td>إجمالي الطلبات</td><td>1266</td></tr>
+  <tr><td>الطلبات الفاشلة</td><td class="ok">0 (0.00%)</td></tr>
+  <tr><td>متوسط زمن الاستجابة</td><td>4048 ms</td></tr>
+  <tr><td>p95</td><td>5500 ms</td></tr>
+</table>
+<p>صفر فشل وصفر فقدان بيانات؛ ارتفاع زمن الاستجابة هو «تدهور رشيق» نتيجة سقف
+الموارد المقصود (المتطلب 2).</p>
+
+<h3>8.4 سلامة البيانات بعد الضغط (المتطلب 8)</h3>
+<p>تحقّقنا من الثابت لكل منتج: <code>المخزون + المباع = الابتدائي</code> — صحيح
+لجميع المنتجات، أي لا تحديثات ضائعة ولا بيع زائد تحت التزامن العالي. ✓</p>
+
+<h3>8.5 توزيع الأحمال (المتطلب 5)</h3>
+<p>20 طلبًا عبر nginx توزّعت 12 على web1 و 8 على web2 (تثبتها ترويسة
+<code>X-Served-By</code>). ✓</p>
+
+<h3>8.6 المعالجة المجمّعة (المتطلب 4)</h3>
+<p>عالج المُجدوِل 615 عنصر طلب على دفعات من 100، وأنتج تقارير مبيعات يومية لكل
+منتج. ✓</p>
+
+<!-- ============ 9 ============ -->
+<div class="pagebreak"></div>
+<h1>9. كيفية التشغيل والتحقق</h1>
+<h4>التشغيل (أمر واحد):</h4>
+<pre><code>cd HPC-Ecommerce
+docker compose up --build
+# الواجهة: http://localhost:8080   |   مستخدم تجريبي: demo / demo12345</code></pre>
+<h4>إثبات Race Condition / الأقفال:</h4>
+<pre><code>docker compose run --rm migrate python manage.py race_test
+docker compose run --rm -e LOCK_STRATEGY=optimistic migrate python manage.py race_test</code></pre>
+<h4>القياس (Benchmark):</h4>
+<pre><code>python scripts/benchmark.py</code></pre>
+<h4>اختبار الضغط (100 مستخدم):</h4>
+<pre><code>docker compose run --rm --no-deps web1 \
+  locust -f scripts/locustfile.py --headless -u 100 -r 20 -t 60s --host http://nginx:80</code></pre>
+<h4>المهمة المجمّعة + الطوابير غير المتزامنة:</h4>
+<pre><code>curl -X POST http://localhost:8080/api/orders/run-daily-batch/ -u demo:demo12345
+docker compose logs -f worker</code></pre>
+
+<!-- ============ 10 ============ -->
+<h1>10. هيكل ملفات المشروع</h1>
+<div class="diagram">HPC-Ecommerce/
++-- docker-compose.yml      (db, redis, migrate, web1, web2, nginx, worker, beat)
++-- Dockerfile, entrypoint.sh, nginx.conf, requirements.txt, .env
++-- config/                 (settings, urls, celery, wsgi)
++-- apps/
+|   +-- core/   aop.py, concurrency.py, middleware.py     (#2, #5, AOP)
+|   +-- accounts/  (التسجيل)
+|   +-- catalog/   models.py, cache.py, views.py          (#6)
+|   +-- orders/    services.py, tasks.py, models.py, views.py  (#1,#3,#4,#7,#8)
+|       +-- management/commands/race_test.py              (#1 إثبات)
++-- scripts/    benchmark.py (#10), locustfile.py (#9)
++-- docs/       ARCHITECTURE.md, BENCHMARK_REPORT.md, STRESS_TEST_REPORT.md</div>
+
+<!-- ============ 11 ============ -->
+<h1>11. الخلاصة</h1>
+<p>
+حقّق المشروع المتطلبات غير الوظيفية العشرة جميعها مع إثبات عملي وأرقام فعلية لكل
+منها، إضافةً إلى ملاحظات التوثيق (AOP، نقاط التزامن، العرض الحي). النظام يعمل
+بأمر واحد عبر Docker Compose، وأثبت الاستقرار تحت ضغط 100 مستخدم متزامن بصفر فشل
+وصفر فقدان بيانات، مع تحسين أداء القراءة بنحو 2.6× عبر التخزين المؤقت. التصميم
+عزل المنطق الحسّاس في طبقة خدمة واحدة بنقاط تزامن واضحة، ما يجعل النظام صحيحًا
+تحت التزامن وقابلًا للشرح والتبرير الهندسي.
+</p>
+
+</body>
+</html>

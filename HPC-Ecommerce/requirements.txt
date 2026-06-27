@@ -1,0 +1,26 @@
+# ---- Core framework ----
+Django==4.2.11
+djangorestframework==3.15.1
+
+# ---- WSGI server (used by web1/web2 behind nginx) ----
+gunicorn==21.2.0
+
+# ---- Serves the admin/DRF static files through gunicorn ----
+whitenoise==6.6.0
+
+# ---- PostgreSQL driver (ACID + row-level locking) ----
+psycopg2-binary==2.9.9
+
+# ---- Redis: distributed cache + Celery broker ----
+redis==5.0.3
+django-redis==5.4.0
+
+# ---- Asynchronous queues + scheduled batch jobs ----
+celery==5.3.6
+django-celery-beat==2.6.0
+
+# ---- Stress testing (100+ concurrent users) ----
+locust==2.24.1
+
+# ---- Read settings from .env ----
+python-dotenv==1.0.1
